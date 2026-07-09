@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WL TASKS — ROBIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="scanlines"></div>
+
+<nav>
+  <a class="logo" href="index.html">ROBIN<span>$</span></a>
+  <div class="links">
+    <a href="index.html">HOME</a>
+    <a href="tasks.html" class="active">WL TASKS</a>
+    <a class="xbtn" href="https://x.com/RobinoNFTs" target="_blank" rel="noopener">FOLLOW X</a>
+  </div>
+</nav>
+
+<main>
+  <h2 class="sec">WL TASKS</h2>
+  <p class="sub">Complete all 4 tasks to apply for the Robin whitelist.</p>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>PROGRESS</span><b id="progText">0 / 4</b></div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+
+  <form id="wlForm" novalidate>
+
+    <!-- TASK 1 -->
+    <div class="task" id="task1">
+      <div class="head">
+        <div class="num">1</div>
+        <h3>FOLLOW @RobinoNFTs</h3>
+        <span class="check">[ &nbsp; ]</span>
+      </div>
+      <div class="body">
+        <p>Follow the official Robin account on X, then enter your X username.</p>
+        <div class="row">
+          <a class="btn ghost" id="followBtn" href="https://x.com/RobinoNFTs" target="_blank" rel="noopener">OPEN @RobinoNFTs &#8599;</a>
+        </div>
+        <div class="row">
+          <input type="text" id="username" placeholder="@your_username" autocomplete="off" spellcheck="false" disabled>
+        </div>
+        <span class="hint" id="usernameHint">&#128274; Open @RobinoNFTs first to unlock this field.</span>
+      </div>
+    </div>
+
+    <!-- TASK 2 -->
+    <div class="task" id="task2">
+      <div class="head">
+        <div class="num">2</div>
+        <h3>RETWEET THE PINNED POST</h3>
+        <span class="check">[ &nbsp; ]</span>
+      </div>
+      <div class="body">
+        <p>Retweet (repost) the pinned post, then paste the link to <b style="color:var(--green)">your retweet</b> as proof.</p>
+        <div class="row">
+          <a class="btn ghost" href="https://x.com/RobinoNFTs/status/2074604452611314137" target="_blank" rel="noopener" id="rtOpenBtn">OPEN PINNED POST &#8599;</a>
+          <a class="btn" href="https://twitter.com/intent/retweet?tweet_id=2074604452611314137" target="_blank" rel="noopener" id="rtBtn">RETWEET NOW &#8599;</a>
+        </div>
+        <div class="row">
+          <button type="button" class="btn ghost" id="reqRtBtn" disabled>REQUEST RETWEET LINK</button>
+        </div>
+        <div class="row" id="rtLinkRow" style="display:none">
+          <input type="text" id="rtlink" placeholder="https://x.com/you/status/..." autocomplete="off" spellcheck="false" disabled>
+        </div>
+        <span class="hint" id="rtHint">&#128274; Retweet the pinned post first to unlock the link field.</span>
+      </div>
+    </div>
+
+    <!-- TASK 3 -->
+    <div class="task" id="task3">
+      <div class="head">
+        <div class="num">3</div>
+        <h3>COMMENT ON THE PINNED POST</h3>
+        <span class="check">[ &nbsp; ]</span>
+      </div>
+      <div class="body">
+        <p>Leave a comment on the pinned post, then paste the link to <b style="color:var(--green)">your comment</b> as proof.
+           (Open your comment &#8594; copy the URL from the address bar or "Copy link".)</p>
+        <div class="row">
+          <a class="btn" href="https://twitter.com/intent/tweet?in_reply_to=2074604452611314137&text=ROBIN%20to%20the%20moon%20%F0%9F%90%A6%20%23RobinNFT" target="_blank" rel="noopener" id="cmBtn">COMMENT NOW &#8599;</a>
+        </div>
+        <div class="row">
+          <input type="text" id="proof" placeholder="https://x.com/you/status/..." autocomplete="off" spellcheck="false" disabled>
+        </div>
+        <span class="hint" id="proofHint">&#128274; Click "Comment now" first to unlock this field.</span>
+      </div>
+    </div>
+
+    <!-- TASK 4 -->
+    <div class="task" id="task4">
+      <div class="head">
+        <div class="num">4</div>
+        <h3>YOUR WALLET ADDRESS</h3>
+        <span class="check">[ &nbsp; ]</span>
+      </div>
+      <div class="body">
+        <p>Drop the wallet address that should receive the WL spot (Robinhood Chain / EVM address).</p>
+        <div class="row">
+          <input type="text" id="wallet" placeholder="0x..." autocomplete="off" spellcheck="false">
+        </div>
+        <span class="hint" id="walletHint">Starts with 0x — 42 characters total</span>
+      </div>
+    </div>
+
+    <div class="submit-zone">
+      <button class="btn gold" type="submit" id="submitBtn" disabled>SUBMIT WL APPLICATION</button>
+      <p class="hint" style="margin-top:16px">The button unlocks when all 4 tasks are complete.</p>
+    </div>
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success" id="successBox">
+    <div class="hero-robins" style="margin:0 0 30px"><div class="bot" id="successBot"></div></div>
+    <h2>YOU'RE IN, ROBIN!</h2>
+    <p>Your WL application was saved. Keep the retweet &amp; comment up until mint —<br>we verify every entry before the WL snapshot.</p>
+    <div class="summary" id="summary"></div>
+    <div class="cta-row">
+      <a class="btn" href="https://x.com/RobinoNFTs" target="_blank" rel="noopener">FOLLOW @RobinoNFTs &#8599;</a>
+      <button class="btn ghost" type="button" id="editBtn">EDIT MY ENTRY</button>
+    </div>
+  </div>
+
+  <footer>ROBIN &copy; 2026 — <a href="https://x.com/RobinoNFTs" target="_blank" rel="noopener">@RobinoNFTs</a></footer>
+</main>
+
+<div class="ticker"><div class="inner" id="ticker"></div></div>
+
+<script src="bg.js"></script>
+<script src="robins.js"></script>
+<script src="tasks.js"></script>
+</body>
+</html>
